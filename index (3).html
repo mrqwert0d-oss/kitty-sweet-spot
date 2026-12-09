@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitty's Sweet Spot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #ffeaf2;
+      --card-bg: #ffffff;
+      --soft-pink: #ffd1e3;
+      --accent-pink: #ff69a5;
+      --deep-pink: #d81b60;
+      --text-main: #4a2c38;
+      --text-muted: #8a5a6e;
+      --border-pink: #f8bbd0;
+      --shadow: 0 8px 20px rgba(255, 105, 165, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-pink);
+      background-image: radial-gradient(#ffc2d9 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      padding-bottom: 95px;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff85b8, #ff5c9d);
+      color: white;
+      padding: 16px 16px 22px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(173, 20, 87, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      opacity: 0.95;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--deep-pink);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      transition: transform 0.15s;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .welcome-card {
+      background: var(--card-bg);
+      margin: 14px 14px 10px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 2px dashed var(--accent-pink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-text h3 {
+      font-size: 1rem;
+      color: var(--deep-pink);
+    }
+
+    .welcome-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 14px 12px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--card-bg);
+      color: var(--deep-pink);
+      border: 2px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-pink);
+      color: white;
+      border-color: var(--accent-pink);
+      box-shadow: 0 4px 12px rgba(255, 105, 165, 0.35);
+    }
+
+    .section-header {
+      text-align: center;
+      margin: 6px 14px 14px;
+    }
+
+    .section-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--deep-pink);
+      font-size: 1.45rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      padding: 0 14px;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .item-card.secret {
+      background: linear-gradient(135deg, #fff0f6, #ffe3ef);
+      border: 2px dashed var(--deep-pink);
+    }
+
+    .item-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--soft-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .item-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 2px 0 6px;
+      line-height: 1.35;
+    }
+
+    .item-price {
+      display: inline-block;
+      background: var(--soft-pink);
+      color: var(--deep-pink);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-pink);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn.minus {
+      background: #f8bbd0;
+      color: var(--deep-pink);
+    }
+
+    .qty-val {
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: linear-gradient(135deg, #ff5c9d, #d81b60);
+      color: white;
+      border-radius: 999px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.35);
+      cursor: pointer;
+      z-index: 50;
+    }
+
+    .cart-bar.hidden {
+      display: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 44, 56, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 26px;
+      border: 3px solid var(--soft-pink);
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.2);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--soft-pink);
+      color: var(--deep-pink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      color: var(--deep-pink);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--border-pink);
+      border-radius: 14px;
+      font-size: 0.92rem;
+      outline: none;
+      background: #fff9fb;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff69a5, #d81b60);
+      color: white;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid var(--accent-pink);
+      border-radius: 14px;
+      background: #fff0f6;
+      color: var(--deep-pink);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 14px;
+      background: #25D366;
+      color: white;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-pink);
+      font-size: 0.9rem;
+    }
+
+    .link-box {
+      background: #fff0f6;
+      border: 2px dashed var(--accent-pink);
+      border-radius: 14px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    .link-box input {
+      width: 100%;
+      padding: 7px;
+      border: 1px solid var(--border-pink);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      direction: ltr;
+      margin-top: 4px;
+      background: white;
+    }
+
+    .tray-card {
+      background: linear-gradient(180deg, #fff5f9, #ffe0ec);
+      border: 3px solid var(--accent-pink);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .tray-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .tray-item {
+      background: white;
+      border: 2px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 10px 12px;
+      min-width: 105px;
+      box-shadow: 0 4px 10px rgba(255,105,165,0.12);
+    }
+
+    .tray-item .emoji {
+      font-size: 2rem;
+      display: block;
+    }
+
+    .secret-reveal {
+      background: #fff;
+      border: 2px dashed var(--deep-pink);
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 10px;
+      color: var(--deep-pink);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">Kitty's Sweet Spot</div>
+    <div class="brand-sub">Sweets ♥ Drinks ♥ Happy Moments</div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" id="openAccountBtn">حسابي</button>
+      <button type="button" class="pill-btn" id="openShopBtn">رقم المطعم</button>
+      <button type="button" class="pill-btn" id="openRedeemBtn">استلام طلب</button>
+    </div>
+  </header>
+
+  <div class="welcome-card">
+    <div class="welcome-text">
+      <h3 id="welcomeTitle">أهلاً بيكِ في كيتي سويت سبوت!</h3>
+      <p id="welcomeSub">سجّلي اسمك ورقم الواتساب عشان نوصّلك طلباتك اللذيذة</p>
+    </div>
+    <button type="button" class="pill-btn" id="editAccountBtn" style="background:#ffeaf2;">تعديل</button>
+  </div>
+
+  <div class="tabs" id="categoryTabs"></div>
+
+  <div class="section-header">
+    <h2 id="sectionTitle">Desserts</h2>
+    <p id="sectionSubtitle">حلويات تُسعدك في كل لحظة</p>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+
+  <div class="cart-bar hidden" id="cartBar">
+    <div>
+      <strong id="cartCount">0 أصناف</strong> • <span id="cartTotal">0 جنيه</span>
+    </div>
+    <strong>عرض السلة والطلب</strong>
+  </div>
+
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" data-close="accountModal">✕</button>
+      <div class="modal-title">بيانات حسابك</div>
+      <div class="form-group">
+        <label>اسمك اللطيف:</label>
+        <input type="text" id="userNameInput" placeholder="مثلاً: سلمى" />
+      </div>
+      <div class="form-group">
+        <label>رقم الواتساب بتاعك (بالكود الدولي مثل 2010...):</label>
+        <input type="tel" id="userPhoneInput" placeholder="201012345678" />
+      </div>
+      <button type="button" class="primary-btn" id="saveAccountBtn">حفظ البيانات</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shopModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" data-close="shopModal">✕</button>
+      <div class="modal-title">إعدادات رقم المطعم</div>
+      <p style="font-size:0.82rem; color:var(--text-muted); text-align:center; margin-bottom:10px;">
+        اكتبي رقم واتساب المطعم (رقمكم) عشان الطلبات تتبعت عليه مباشرة
+      </p>
+      <div class="form-group">
+        <label>رقم واتساب المطعم (مثل 2010...):</label>
+        <input type="tel" id="shopPhoneInput" placeholder="201012345678" />
+      </div>
+      <button type="button" class="primary-btn" id="saveShopBtn">حفظ رقم المطعم</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" data-close="cartModal">✕</button>
+      <div class="modal-title">سلة طلبات كيتي</div>
+      <div id="cartItemsList"></div>
+      <div style="text-align:center; font-weight:800; color:var(--deep-pink); margin:12px 0; font-size:1.05rem;">
+        الإجمالي: <span id="modalTotal">0</span> جنيه
+      </div>
+      <button type="button" class="primary-btn" id="confirmOrderBtn">تأكيد الطلب وتجهيز اللينك</button>
+
+      <div id="orderResultBox" style="display:none; margin-top:14px;">
+        <div class="link-box">
+          <strong style="font-size:0.85rem; color:var(--deep-pink);">لينك استلام الطلب:</strong>
+          <input type="text" id="generatedLink" readonly />
+          <button type="button" class="secondary-btn" id="copyLinkBtn">نسخ اللينك</button>
+        </div>
+
+        <div class="link-box">
+          <strong style="font-size:0.85rem; color:var(--deep-pink);">كود الاستلام السريع:</strong>
+          <input type="text" id="generatedCode" readonly />
+          <button type="button" class="secondary-btn" id="copyCodeBtn">نسخ الكود</button>
+        </div>
+
+        <button type="button" class="whatsapp-btn" id="sendShopWaBtn">إرسال الطلب لواتساب المطعم</button>
+        <button type="button" class="whatsapp-btn" id="sendCustWaBtn" style="background:#128C7E;">إرسال اللينك لرقم الزبون</button>
+        <button type="button" class="primary-btn" id="previewTrayBtn">فتح صينية الطلب الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="redeemModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" data-close="redeemModal">✕</button>
+      <div class="modal-title">استلام طلب كيتي</div>
+      <p style="font-size:0.83rem; color:var(--text-muted); text-align:center; margin-bottom:10px;">
+        الصقي لينك الطلب أو كود الاستلام السريع عشان تفتحي صينية الأكل
+      </p>
+      <div class="form-group">
+        <textarea id="redeemInput" rows="3" placeholder="الصقي اللينك أو الكود هنا..."></textarea>
+      </div>
+      <button type="button" class="primary-btn" id="redeemOrderBtn">افتحي الطلب الآن</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="trayModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" data-close="trayModal">✕</button>
+      <div class="modal-title">طلبك وصل بالهنا والشفا!</div>
+      <div class="tray-card">
+        <p id="trayCustomerLabel" style="font-weight:800; color:var(--deep-pink);"></p>
+        <div class="tray-items" id="trayItemsGrid"></div>
+        <div id="secretMealReveal" class="secret-reveal" style="display:none;"></div>
+        <p id="trayTotalLabel" style="font-weight:800; margin-top:10px; color:var(--text-main);"></p>
+      </div>
+      <button type="button" class="primary-btn" id="closeTrayDoneBtn" style="margin-top:12px;">شكراً كيتي!</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MENU_DATA = [
+        {
+          id: 'desserts',
+          name: 'Desserts',
+          subtitle: 'حلويات تُسعدك في كل لحظة',
+          items: [
+            { id: 'd1', name: 'كيك الفراولة', desc: 'كيك إسفنجي ناعم مع كريمة وفراولة طازجة', price: 85, emoji: '🍰' },
+            { id: 'd2', name: 'كيك الشوكولاتة الغني', desc: 'كيك شوكولاتة غني مع مركز شوكولاتة', price: 80, emoji: '🍫' },
+            { id: 'd3', name: 'تشيز كيك الفراولة', desc: 'قاعدة بسكويت مع كريمة الجبن وفراولة طازجة', price: 90, emoji: '🍓' },
+            { id: 'd4', name: 'كب كيك ميني (طقم 4)', desc: 'فانيليا وشوكولاتة مع تزيين لطيف', price: 120, emoji: '🧁' },
+            { id: 'd5', name: 'دونات كيتي', desc: 'دونات ناعمة مع صوص وردي ورشات ملونة', price: 120, emoji: '🍩' },
+            { id: 'd6', name: 'وافل بالفراولة', desc: 'وافل مقرمش مع كريمة شهية وفراولة طازجة', price: 100, emoji: '🧇' },
+            { id: 'd7', name: 'ماكرون (طقم 3)', desc: 'مقرمش من الخارج وناعم من الداخل مع حشوات لذيذة', price: 70, emoji: '🍪' }
+          ]
+        },
+        {
+          id: 'drinks',
+          name: 'Drinks',
+          subtitle: 'مشروبات منعشة لكل الأذواق',
+          items: [
+            { id: 'dr1', name: 'ميلك شيك فراولة', desc: 'حليب طازج مع نكهة الفراولة', price: 70, emoji: '🥤' },
+            { id: 'dr2', name: 'لاتيه ماتشا مثلج', desc: 'ماتشا ناعمة مع حليب بارد وتزيين', price: 80, emoji: '🍵' },
+            { id: 'dr3', name: 'ميلك شيك شوكولاتة', desc: 'شوكولاتة غنية مع كريمة مخفوقة', price: 70, emoji: '🧋' },
+            { id: 'dr4', name: 'ليموناضة وردية', desc: 'مشروب منعش بطعم الليمون والورد', price: 60, emoji: '🍹' },
+            { id: 'dr5', name: 'لاتيه كارميل', desc: 'قهوة ناعمة مع الكراميل', price: 80, emoji: '☕' },
+            { id: 'dr6', name: 'سموذي فراولة', desc: 'فراولة طازجة ممزوجة مع الثلج', price: 75, emoji: '🍓' },
+            { id: 'dr7', name: 'فراولة غزل البنات', desc: 'حلو ومنعش بطعم غزل البنات', price: 75, emoji: '🍭' },
+            { id: 'dr8', name: 'شوكولاتة ساخنة', desc: 'دافئة وكريمية ولذيذة', price: 70, emoji: '🍫' }
+          ]
+        },
+        {
+          id: 'kids',
+          name: 'Kids Meal',
+          subtitle: 'وجبات الأطفال اللذيذة',
+          items: [
+            { id: 'k1', name: 'وجبة كيتي بان كيك', desc: 'بان كيك صغير مع فواكه وشوكولاتة', price: 120, emoji: '🥞' },
+            { id: 'k2', name: 'وجبة وافل صغيرة', desc: 'وافل مقرمش مع كريمة وفراولة وشوكولاتة', price: 120, emoji: '🧇' },
+            { id: 'k3', name: 'وجبة آيس كريم الأطفال', desc: 'آيس كريم مع توبينجس ومشروب صغير', price: 110, emoji: '🍨' }
+          ]
+        },
+        {
+          id: 'secret',
+          name: 'The Secret Meal',
+          subtitle: 'الوجبة السرية للمحبوبين فقط',
+          items: [
+            { id: 's1', name: 'الوجبة السرية', desc: 'وجبة لذيذة بشكل مفاجئ مع مشروب خاص (متوفرة فقط للمحبوبين)', price: 150, emoji: '🎁', secret: true }
+          ]
+        },
+        {
+          id: 'extras',
+          name: 'Extras',
+          subtitle: 'إضافات تزيد الطعم حلاوة',
+          items: [
+            { id: 'e1', name: 'كريمة مخفوقة إضافية', desc: 'إضافة كريمة ناعمة', price: 15, emoji: '🍦' },
+            { id: 'e2', name: 'معلقة آيس كريم إضافية', desc: 'بولة آيس كريم لذيذة', price: 30, emoji: '🍨' },
+            { id: 'e3', name: 'فراولة إضافية', desc: 'قطع فراولة طازجة', price: 20, emoji: '🍓' },
+            { id: 'e4', name: 'صوص شوكولاتة إضافي', desc: 'صوص شوكولاتة غني', price: 15, emoji: '🍫' },
+            { id: 'e5', name: 'ماكرون إضافي', desc: 'قطعة ماكرون فرنسي وردي', price: 25, emoji: '🌸' }
+          ]
+        }
+      ];
+
+      const SECRET_SURPRISES = [
+        'بوكس كيتي الملكي: تورتة فراولة صغيرة + ميلك شيك وردي بلمعة سحرية!',
+        'مفاجأة الفيونكة الذهبية: وافل كيتي بالمارشميلو + عصير التوت السحري!',
+        'وجبة الأميرات: كب كيك محشي نوتيلا + لاتيه غزل البنات المثلج!'
+      ];
+
+      let activeCategory = 'desserts';
+      let cart = {};
+      let lastPayload = null;
+
+      function getAllItemsMap() {
+        const map = {};
+        MENU_DATA.forEach(function (cat) {
+          cat.items.forEach(function (it) {
+            map[it.id] = it;
+          });
+        });
+        return map;
+      }
+
+      function safeStorageGet(key) {
+        try {
+          return localStorage.getItem(key) || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function safeStorageSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (err) {}
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function loadProfile() {
+        const name = safeStorageGet('kitty_user_name');
+        const phone = safeStorageGet('kitty_user_phone');
+        const shopPhone = safeStorageGet('kitty_shop_phone');
+
+        document.getElementById('userNameInput').value = name;
+        document.getElementById('userPhoneInput').value = phone;
+        document.getElementById('shopPhoneInput').value = shopPhone;
+
+        if (name) {
+          document.getElementById('welcomeTitle').textContent = 'أهلاً يا ' + name + ' في كيتي سويت سبوت!';
+          document.getElementById('welcomeSub').textContent = phone ? ('رقمك المسجل: ' + phone) : 'اختاري أكلاتك المفضلة من المنيو';
+        }
+      }
+
+      function saveAccount() {
+        const name = document.getElementById('userNameInput').value.trim();
+        const phone = document.getElementById('userPhoneInput').value.trim().replace(/\s+/g, '');
+        safeStorageSet('kitty_user_name', name);
+        safeStorageSet('kitty_user_phone', phone);
+        loadProfile();
+        closeModal('accountModal');
+      }
+
+      function saveShopPhone() {
+        const shopPhone = document.getElementById('shopPhoneInput').value.trim().replace(/\s+/g, '');
+        safeStorageSet('kitty_shop_phone', shopPhone);
+        closeModal('shopModal');
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById('categoryTabs');
+        tabsEl.innerHTML = MENU_DATA.map(function (cat) {
+          const activeClass = cat.id === activeCategory ? 'active' : '';
+          return '<button type="button" class="tab-btn ' + activeClass + '" data-cat="' + cat.id + '">' + cat.name + '</button>';
+        }).join('');
+      }
+
+      function renderMenu() {
+        const cat = MENU_DATA.find(function (c) { return c.id === activeCategory; }) || MENU_DATA[0];
+        document.getElementById('sectionTitle').textContent = cat.name;
+        document.getElementById('sectionSubtitle').textContent = cat.subtitle;
+
+        const grid = document.getElementById('menuGrid');
+        grid.innerHTML = cat.items.map(function (item) {
+          const qty = cart[item.id] || 0;
+          const secretClass = item.secret ? 'secret' : '';
+          const minusBtn = qty > 0 ? '<button type="button" class="qty-btn minus" data-id="' + item.id + '" data-delta="-1">-</button>' : '';
+          const qtyLabel = qty > 0 ? '<span class="qty-val">' + qty + '</span>' : '';
+          return (
+            '<div class="item-card ' + secretClass + '">' +
+              '<div class="item-icon">' + item.emoji + '</div>' +
+              '<div class="item-info">' +
+                '<div class="item-name">' + item.name + '</div>' +
+                '<div class="item-desc">' + item.desc + '</div>' +
+                '<span class="item-price">' + item.price + ' جنيه</span>' +
+              '</div>' +
+              '<div class="qty-controls">' +
+                minusBtn +
+                qtyLabel +
+                '<button type="button" class="qty-btn" data-id="' + item.id + '" data-delta="1">+</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function updateQty(id, delta) {
+        cart[id] = (cart[id] || 0) + delta;
+        if (cart[id] <= 0) delete cart[id];
+        renderMenu();
+        updateCartBar();
+      }
+
+      function updateCartBar() {
+        const itemsMap = getAllItemsMap();
+        let count = 0;
+        let total = 0;
+        Object.keys(cart).forEach(function (id) {
+          const qty = cart[id];
+          if (itemsMap[id]) {
+            count += qty;
+            total += itemsMap[id].price * qty;
+          }
+        });
+
+        const bar = document.getElementById('cartBar');
+        if (count > 0) {
+          bar.classList.remove('hidden');
+          document.getElementById('cartCount').textContent = count + ' أصناف';
+          document.getElementById('cartTotal').textContent = total + ' جنيه';
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+
+      function openCartModal() {
+        const itemsMap = getAllItemsMap();
+        const listEl = document.getElementById('cartItemsList');
+        let total = 0;
+        const keys = Object.keys(cart);
+
+        if (keys.length === 0) {
+          listEl.innerHTML = '<p style="text-align:center; color:var(--text-muted);">السلة فارغة حالياً</p>';
+        } else {
+          listEl.innerHTML = keys.map(function (id) {
+            const qty = cart[id];
+            const item = itemsMap[id];
+            const sub = item.price * qty;
+            total += sub;
+            return (
+              '<div class="cart-row">' +
+                '<span>' + item.emoji + ' <strong>' + item.name + '</strong> × ' + qty + '</span>' +
+                '<span style="color:var(--deep-pink); font-weight:700;">' + sub + ' جنيه</span>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        document.getElementById('modalTotal').textContent = total;
+        document.getElementById('orderResultBox').style.display = 'none';
+        openModal('cartModal');
+      }
+
+      function encodePayload(obj) {
+        const json = JSON.stringify(obj);
+        return btoa(unescape(encodeURIComponent(json)));
+      }
+
+      function decodePayload(str) {
+        try {
+          const json = decodeURIComponent(escape(atob(str)));
+          return JSON.parse(json);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function confirmOrder() {
+        if (Object.keys(cart).length === 0) return;
+
+        const customerName = safeStorageGet('kitty_user_name') || 'صديقة كيتي';
+        const customerPhone = safeStorageGet('kitty_user_phone') || '';
+        const surpriseIndex = Math.floor(Math.random() * SECRET_SURPRISES.length);
+
+        const payload = {
+          n: customerName,
+          p: customerPhone,
+          c: Object.assign({}, cart),
+          s: surpriseIndex
+        };
+
+        lastPayload = payload;
+        const encoded = encodePayload(payload);
+        const baseUrl = window.location.href.split('#')[0];
+        const fullLink = baseUrl + '#order=' + encoded;
+        const quickCode = 'KITTY-' + encoded;
+
+        document.getElementById('generatedLink').value = fullLink;
+        document.getElementById('generatedCode').value = quickCode;
+        document.getElementById('orderResultBox').style.display = 'block';
+      }
+
+      function buildWhatsAppMessage() {
+        const itemsMap = getAllItemsMap();
+        const lines = [
+          '*طلب جديد من Kitty's Sweet Spot*',
+          'الزبون: ' + lastPayload.n
+        ];
+        if (lastPayload.p) lines.push('الرقم: ' + lastPayload.p);
+        lines.push('', '*الطلبات:*');
+
+        let total = 0;
+        Object.keys(lastPayload.c).forEach(function (id) {
+          const qty = lastPayload.c[id];
+          const it = itemsMap[id];
+          if (it) {
+            total += it.price * qty;
+            lines.push('• ' + it.name + ' (' + qty + ') - ' + (it.price * qty) + ' جنيه');
+          }
+        });
+
+        lines.push('', '*الإجمالي:* ' + total + ' جنيه');
+        lines.push('', 'اضغطي هنا لاستلام طلبك:', document.getElementById('generatedLink').value);
+        return encodeURIComponent(lines.join('
+'));
+      }
+
+      function sendToShopWhatsApp() {
+        if (!lastPayload) return;
+        const shopPhone = safeStorageGet('kitty_shop_phone');
+        const msg = buildWhatsAppMessage();
+        const url = shopPhone ? ('https://wa.me/' + shopPhone + '?text=' + msg) : ('https://wa.me/?text=' + msg);
+        window.open(url, '_blank');
+      }
+
+      function sendToCustomerWhatsApp() {
+        if (!lastPayload) return;
+        const custPhone = lastPayload.p || '';
+        const msg = buildWhatsAppMessage();
+        const url = custPhone ? ('https://wa.me/' + custPhone + '?text=' + msg) : ('https://wa.me/?text=' + msg);
+        window.open(url, '_blank');
+      }
+
+      function copyText(inputId) {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        el.select();
+        el.setSelectionRange(0, 99999);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(el.value).catch(function () {
+            document.execCommand('copy');
+          });
+        } else {
+          document.execCommand('copy');
+        }
+        alert('تم النسخ بنجاح!');
+      }
+
+      function redeemOrder() {
+        let raw = document.getElementById('redeemInput').value.trim();
+        if (!raw) return;
+        if (raw.indexOf('#order=') !== -1) {
+          raw = raw.split('#order=')[1];
+        } else if (raw.indexOf('KITTY-') === 0) {
+          raw = raw.replace('KITTY-', '');
+        }
+        const data = decodePayload(raw);
+        if (data && data.c) {
+          closeModal('redeemModal');
+          showTray(data);
+        } else {
+          alert('الكود أو اللينك غير صحيح، تأكدي من نسخه بالكامل');
+        }
+      }
+
+      function checkHashOrder() {
+        const hash = window.location.hash;
+        if (hash && hash.indexOf('#order=') === 0) {
+          const encoded = hash.replace('#order=', '');
+          const data = decodePayload(encoded);
+          if (data && data.c) {
+            showTray(data);
+          }
+        }
+      }
+
+      function showTray(data) {
+        const itemsMap = getAllItemsMap();
+        document.getElementById('trayCustomerLabel').textContent = 'صينية مخصوص لـ: ' + (data.n || 'صديقة كيتي');
+        let total = 0;
+        let hasSecret = false;
+
+        const grid = document.getElementById('trayItemsGrid');
+        grid.innerHTML = Object.keys(data.c).map(function (id) {
+          const qty = data.c[id];
+          const it = itemsMap[id];
+          if (!it) return '';
+          total += it.price * qty;
+          if (it.secret) hasSecret = true;
+          return (
+            '<div class="tray-item">' +
+              '<span class="emoji">' + it.emoji + '</span>' +
+              '<div style="font-weight:700; font-size:0.85rem;">' + it.name + '</div>' +
+              '<div style="color:var(--deep-pink); font-size:0.78rem; font-weight:800;">× ' + qty + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const secretBox = document.getElementById('secretMealReveal');
+        if (hasSecret) {
+          secretBox.style.display = 'block';
+          secretBox.textContent = 'مفاجأة الوجبة السرية: ' + SECRET_SURPRISES[data.s || 0];
+        } else {
+          secretBox.style.display = 'none';
+        }
+
+        document.getElementById('trayTotalLabel').textContent = 'إجمالي الطلب: ' + total + ' جنيه';
+        openModal('trayModal');
+      }
+
+      function bindEvents() {
+        document.getElementById('openAccountBtn').addEventListener('click', function () { openModal('accountModal'); });
+        document.getElementById('editAccountBtn').addEventListener('click', function () { openModal('accountModal'); });
+        document.getElementById('openShopBtn').addEventListener('click', function () { openModal('shopModal'); });
+        document.getElementById('openRedeemBtn').addEventListener('click', function () { openModal('redeemModal'); });
+        document.getElementById('cartBar').addEventListener('click', openCartModal);
+
+        document.getElementById('saveAccountBtn').addEventListener('click', saveAccount);
+        document.getElementById('saveShopBtn').addEventListener('click', saveShopPhone);
+        document.getElementById('confirmOrderBtn').addEventListener('click', confirmOrder);
+        document.getElementById('copyLinkBtn').addEventListener('click', function () { copyText('generatedLink'); });
+        document.getElementById('copyCodeBtn').addEventListener('click', function () { copyText('generatedCode'); });
+        document.getElementById('sendShopWaBtn').addEventListener('click', sendToShopWhatsApp);
+        document.getElementById('sendCustWaBtn').addEventListener('click', sendToCustomerWhatsApp);
+        document.getElementById('previewTrayBtn').addEventListener('click', function () {
+          if (lastPayload) {
+            closeModal('cartModal');
+            showTray(lastPayload);
+          }
+        });
+        document.getElementById('redeemOrderBtn').addEventListener('click', redeemOrder);
+        document.getElementById('closeTrayDoneBtn').addEventListener('click', function () { closeModal('trayModal'); });
+
+        document.querySelectorAll('[data-close]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close'));
+          });
+        });
+
+        document.getElementById('categoryTabs').addEventListener('click', function (e) {
+          const btn = e.target.closest('.tab-btn');
+          if (btn && btn.getAttribute('data-cat')) {
+            activeCategory = btn.getAttribute('data-cat');
+            renderTabs();
+            renderMenu();
+          }
+        });
+
+        document.getElementById('menuGrid').addEventListener('click', function (e) {
+          const btn = e.target.closest('.qty-btn');
+          if (btn) {
+            const id = btn.getAttribute('data-id');
+            const delta = parseInt(btn.getAttribute('data-delta'), 10);
+            updateQty(id, delta);
+          }
+        });
+
+        window.addEventListener('hashchange', checkHashOrder);
+      }
+
+      function init() {
+        loadProfile();
+        renderTabs();
+        renderMenu();
+        bindEvents();
+        checkHashOrder();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
